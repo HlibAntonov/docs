@@ -1,0 +1,36 @@
+---
+title: "Making a bootable USB drive"
+description: "Learn how to make a bootable USB drive for installing Virtuozzo Infrastructure."
+---
+
+## Prerequisites
+
+- The size of a USB drive is at least 8 GB.
+
+## To copy the distribution image to a USB drive on Linux
+
+Use the `dd` utility:
+
+```text
+# dd if=image.iso of=/dev/sdb
+```
+
+<Note>
+  Be careful to specify the correct drive to transfer the image to.
+</Note>
+
+## To copy the distribution image to a USB drive on Windows
+
+1. Go to [https://rufus.ie/](https://rufus.ie) and download the portable version.
+
+2. Launch Rufus.
+
+3. In the **Drive Properties** section, select your flash drive from the **Device** drop-down menu, and then click **SELECT**. Then, select the distribution image from your local machine. You can also change other options, if needed.
+
+4. Click **START**.
+
+![Rufus device and image selection](/images/rufus1.png)
+
+5. In a pop-up window, select **Write in DD Image mode** and click **OK**.
+
+![Rufus DD image mode](/images/rufus2.png)
