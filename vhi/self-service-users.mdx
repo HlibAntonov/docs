@@ -1,0 +1,199 @@
+---
+title: "Self-service users"
+description: "Create and manage self-service users as a domain administrator in the self-service panel, including read-only project access."
+---
+
+Domain administrators can create and manage other self-service users:
+
+- A **domain administrator** can manage virtual objects in all projects within the assigned domain, as well as projects and users in the self-service panel.
+- A **project member** acts as a project administrator in a specific domain in the self-service panel. A project member can be assigned to different projects and can manage virtual objects in them.
+
+For support and monitoring workflows, you can grant a project member **read-only** access to a project. Read-only is a permission on the existing **Project member** role, not a separate role. Read-only users can view compute resources, S3 buckets, and Migrator status in their assigned projects but cannot create, modify, or delete resources. Read-only access applies only to **Project member** users; you cannot assign it to domain administrators.
+
+<Info>
+  For what read-only users see in the self-service panel, see [Using read-only access](/vhi/using-read-only-access).
+</Info>
+
+## Prerequisites
+
+A domain administrator must have the **Image uploading** and **Project and quota management** permissions granted to configure these permissions for other users.
+
+## To create a user
+
+<Steps>
+  <Step title="Select the domain">
+    Select the domain in the drop-down list in the top right corner.
+  </Step>
+
+  <Step title="Open the Users screen">
+    Open the **Users** screen and click **Create user**.
+  </Step>
+
+  <Step title="Enter user details">
+    In the **Create user** window, specify the user name, password, and, if required, a user email address and description. The user name must be unique within a domain.
+
+    <Note>
+      A description should not contain any personally identifiable information or sensitive business data.
+    </Note>
+  </Step>
+
+  <Step title="Select the user role">
+    <AccordionGroup>
+      <Accordion title="To create a domain administrator">
+        1. Select the **Domain administrator** role.
+
+        2. Enable **Image uploading** to allow the user to upload images and configure this permission for other domain users.
+
+        3. Enable **Project and quota management** to allow the user to manage projects and quotas, as well as configure this permission for other domain administrators.
+
+        ![Domain administrator role](/images/managing_users2_vz.png)
+      </Accordion>
+
+      <Accordion title="To create a project member">
+        1. Select the **Project member** role.
+
+        2. Enable **Image uploading** to allow the user to upload images.
+
+        3. Click **Manage** in the **Projects** section, select a project to assign the user to, and set **Access type** to **Full** or **Read-only** for that project. Then, click **Save**.
+
+        ![Project member role](/images/managing_users3_vz.png)
+
+        <Note>
+          Choose **Read-only** when the user needs to inspect resources without making changes—for example, support troubleshooting or monitoring. Choose **Full** for users who manage virtual objects in the project.
+        </Note>
+      </Accordion>
+    </AccordionGroup>
+  </Step>
+
+  <Step title="Create the user">
+    Click **Create**.
+  </Step>
+</Steps>
+
+## To edit a user
+
+<Steps>
+  <Step title="Select the domain">
+    Select the domain in the drop-down list in the top right corner.
+  </Step>
+
+  <Step title="Open the user editor">
+    On the **Users** screen, click the ellipsis icon next to the user, and then click **Edit**.
+  </Step>
+
+  <Step title="Save changes">
+    Make the required changes, and then click **Save**.
+
+    To change a project member's access type for a project, open the **Projects** tab on the user panel and set **Access type** to **Full** or **Read-only** for the relevant project.
+  </Step>
+</Steps>
+
+## To change a project member's access type
+
+You can switch a project member between read-only and full access per project assignment.
+
+<Steps>
+  <Step title="Select the domain">
+    Select the domain in the drop-down list in the top right corner.
+  </Step>
+
+  <Step title="Open the user">
+    On the **Users** screen, click the project member whose access you want to change.
+  </Step>
+
+  <Step title="Set access type">
+    On the user panel, open the **Projects** tab. For the project you want to update, set **Access type** to **Read-only** or **Full**, and then click **Save**.
+
+    When you set access to **Read-only**, the user cannot perform mutating operations in that project. When you set access to **Full**, the user regains full project member access to resources in that project.
+  </Step>
+</Steps>
+
+## To assign a user to a project
+
+### From the Projects screen
+
+<Steps>
+  <Step title="Open the project">
+    Click the project to which you want to assign users (not the project name).
+  </Step>
+
+  <Step title="Manage users">
+    On the project panel, click **Manage users**.
+  </Step>
+
+  <Step title="Assign users">
+    In the **Manage users** window, select one or multiple users to assign to the project. Only user accounts with the **Project member** role are displayed. For each user, set **Access type** to **Full** or **Read-only** as needed. Then, click **Save**.
+  </Step>
+</Steps>
+
+### From the Users screen
+
+<Steps>
+  <Step title="Open the user">
+    Click the user account with the **Project member** role that you want to assign to the project.
+  </Step>
+
+  <Step title="Manage projects">
+    On the user panel, click **Manage projects**.
+  </Step>
+
+  <Step title="Assign projects">
+    In the **Manage projects** window, select one or multiple projects. For each project, set **Access type** to **Full** or **Read-only** as needed. Then, click **Save**.
+  </Step>
+</Steps>
+
+## To unassign a user from a project
+
+### From the Projects screen
+
+<Steps>
+  <Step title="Open the project">
+    Click the project to unassign users from.
+  </Step>
+
+  <Step title="Open the Users tab">
+    On the project panel, open the **Users** tab.
+  </Step>
+
+  <Step title="Remove the user">
+    Click the bin icon next to a user you want to remove from the project.
+  </Step>
+</Steps>
+
+### From the Users screen
+
+<Steps>
+  <Step title="Open the user">
+    Click the user to unassign from the project.
+  </Step>
+
+  <Step title="Open the Projects tab">
+    On the user panel, open the **Projects** tab.
+  </Step>
+
+  <Step title="Remove the project">
+    Click the bin icon next to the project that you want to remove the user from.
+  </Step>
+</Steps>
+
+## To delete a user
+
+<Steps>
+  <Step title="Select the domain">
+    Select the domain in the drop-down list in the top right corner.
+  </Step>
+
+  <Step title="Delete the user">
+    On the **Users** screen, click the ellipsis icon next to the user, and then click **Delete**.
+  </Step>
+
+  <Step title="Confirm deletion">
+    Click **Delete** in the confirmation window.
+  </Step>
+</Steps>
+
+## Read-only access notes
+
+- **Per-project setting:** Access type is configured per project assignment. A project member can have full access in one project and read-only access in another.
+- **Federated users:** Administrators can also provision read-only project members through an identity provider. See [Adding identity providers](https://docs.virtuozzo.com/virtuozzo_infrastructure_7_3_admins_guide/#adding-identity-providers.html) in the Virtuozzo Infrastructure Administrator's Guide.
+- **Upgrade:** After you upgrade to a version that includes read-only project access, existing users keep their current access level. The upgrade does not change permissions automatically.

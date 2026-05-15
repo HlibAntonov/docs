@@ -103,6 +103,19 @@
                   "vhi/getting-started-cache-configuration",
                   "vhi/installation-making-bootable-usb-drive"
                 ]
+              },
+              {
+                "tab": "Auto-generated",
+                "icon": "sparkles",
+                "groups": [
+                  {
+                    "group": "Access control",
+                    "pages": [
+                      "vhi/using-read-only-access",
+                      "vhi/self-service-users"
+                    ]
+                  }
+                ]
               }
             ]
           },

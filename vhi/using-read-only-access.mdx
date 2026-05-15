@@ -1,0 +1,58 @@
+---
+title: "Using read-only access"
+description: "Work in the self-service panel with view-only access to your assigned project."
+sidebarTitle: "Read-only access"
+icon: "eye"
+---
+
+If you are assigned **read-only** access to a project, you can inspect resources in the self-service panel but cannot create, change, or delete anything in that project.
+
+<Info>
+  Read-only access applies only to the projects you are assigned to. Your administrator controls whether your access is read-only or full for each project.
+</Info>
+
+## What you can do
+
+In a project where you have read-only access, you can:
+
+- View VMs, volumes, networks, and other compute resources
+- Open resource details and monitor current state
+- View S3 buckets and objects in the self-service panel
+- Review configuration to troubleshoot or verify status
+
+What you see matches what users with full access see. You get the same lists and detail views; only actions that change resources are restricted.
+
+## What you cannot do
+
+You cannot perform actions that modify resources, including:
+
+- Creating, starting, stopping, or deleting VMs
+- Attaching, resizing, or removing volumes
+- Changing networks or other infrastructure settings
+- Creating, uploading to, or deleting S3 buckets or objects
+- Starting, editing, or cancelling migrations in the **Migrator** tab
+
+If you try an action that is not allowed, the operation is blocked and you receive an error.
+
+## Self-service panel experience
+
+When you sign in with read-only access:
+
+- Buttons and controls that change resources are hidden
+- The interface shows that you have **view-only** access
+
+Use read-only access to investigate issues, compare state with external monitoring, or walk through a problem with your team without risk of accidental changes.
+
+## Migrator tab
+
+If your project includes the **Migrator** tab, you can open it to review migrations and source connections. As a read-only user:
+
+- You cannot start a new migration
+- You cannot change or cancel an existing migration
+- Connection passwords and other secrets are not shown
+
+You can still review migration status and non-sensitive connection details where your administrator allows it.
+
+## Need to make changes?
+
+Read-only access cannot be changed from the self-service panel. Contact your project or domain administrator if you need full access to create or modify resources.

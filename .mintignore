@@ -5,3 +5,9 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# Sources
+source/
+
+# Internal / PRD-derived content (not for publication)
+vhi/read-only-project-access.mdx

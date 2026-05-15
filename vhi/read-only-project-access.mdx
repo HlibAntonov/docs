@@ -1,0 +1,138 @@
+---
+title: "Read-only project access"
+description: "Grant project members view-only access for support, monitoring, and troubleshooting without mutating resources."
+sidebarTitle: "Read-only access"
+icon: "eye"
+---
+
+Technical support engineers and partner staff often need to inspect end-customer project environments for troubleshooting. Virtuozzo Infrastructure introduces a **read-only** permission for project members so you can grant scoped access without full project-member privileges.
+
+<Info>
+  Read-only is a permission on existing project member roles, not a new role. It applies to the user's full scope within their assigned project.
+</Info>
+
+## What read-only users can do
+
+Read-only project members can:
+
+- List and view compute resources (VMs, volumes, networks, and related objects) with the same responses as read-write users
+- View S3 buckets and objects in the self-service panel
+- Use the self-service panel to investigate issues without mutating controls exposed in the UI
+
+## What read-only users cannot do
+
+Read-only enforcement applies at the API level across all entry points (self-service panel, `vinfra` CLI, and compute API). Read-only users cannot:
+
+- Create, modify, or delete compute resources (VMs, volumes, networks, and so on)
+- Create, modify, or delete S3 buckets or objects
+- Escalate their own permissions; only an administrator can change access type
+
+<Warning>
+  UI-only restrictions are not sufficient. Mutating operations are denied on the API regardless of how the request is sent.
+</Warning>
+
+## Configure read-only access
+
+You can assign or change read-only access in three ways.
+
+### Admin Panel
+
+In the Admin Panel, open a project member's settings for a project and switch **Access type** between read-only and full access.
+
+When a read-only user signs in to the self-service panel:
+
+- Mutating controls are hidden
+- The UI shows a clear indication that the session is view-only
+
+### Identity provider (IdP)
+
+Administrators can configure an IdP to provision project members with read-only permission. For example, when a user signs in to Partner Console with a read-only admin permission and impersonates an end customer, that user can open the embedded Virtuozzo Infrastructure self-service panel as a project member with read-only access.
+
+Map federated users to read-only access through your IdP rules. See [Adding identity providers](https://docs.virtuozzo.com/virtuozzo_infrastructure_7_3_admins_guide/#adding-identity-providers.html) in the Virtuozzo Infrastructure Administrator's Guide.
+
+### `vinfra` CLI
+
+Administrators can assign users to projects with read-only or full access using `vinfra` CLI commands.
+
+{/* TODO: Add exact CLI syntax when commands are finalized in the release */}
+
+## Migrator tab
+
+The Migrator self-service tab lets users connect to source systems (VMware, OpenStack, Virtuozzo Infrastructure) and migrate VMs into Cyberframe. Source connections store credentials that must not be exposed to read-only users.
+
+For read-only users in the Migrator tab:
+
+- Source connection passwords are not returned to the client or shown in the UI
+- Starting, modifying, or cancelling migrations is denied
+
+## Audit logging
+
+Login and logout events for users with read-only permission are recorded in the audit log, including timestamp, user ID, and project. Logout records also include session duration.
+
+Detailed activity tracking (for example, which resources a read-only user viewed) is not in scope for this release.
+
+## Out of scope
+
+The following are explicitly **not** included:
+
+| Item | Notes |
+| --- | --- |
+| New roles | Read-only is a permission within existing roles |
+| Domain or system administrators | Read-only applies to project members only |
+| Per-resource ACLs | No fine-grained permissions on individual VMs or volumes |
+| Detailed activity audit | Beyond login and logout events |
+
+## Upgrade behavior
+
+When you upgrade to a version that includes read-only project access, existing users **retain** their current access level. The upgrade does not silently change permissions.
+
+## Quality and security requirements
+
+| Area | Requirement |
+| --- | --- |
+| Performance | No observable overhead from read-only permission checks compared to read-write users |
+| Reliability | Existing users keep their access level on upgrade |
+| Security | Enforcement at all API entry points; users cannot escalate their own permissions |
+| Coverage | Uniform behavior across compute, S3, and Migrator for project members |
+
+## Acceptance criteria reference
+
+<AccordionGroup>
+  <Accordion title="Read-only permission flag">
+    - **AC-001:** Read-only users cannot create, modify, or delete compute resources.
+    - **AC-002:** Read-only users can list and view compute and S3 resources with responses identical to read-write users.
+    - **AC-003:** Mutating operations are denied via self-service panel, `vinfra` CLI, and compute API.
+    - **AC-004:** Read-only cannot be applied to Domain Administrators or System Administrators.
+    - **AC-005:** S3 create, modify, and delete operations are denied in self-service.
+    - **AC-006:** IdP mapping rules can provision federated users with read-only access.
+    - **AC-007:** Upgrade does not change existing users' permission levels.
+  </Accordion>
+
+  <Accordion title="Admin Panel UI">
+    - **AC-008:** Administrators can switch a project member to read-only; mutating operations are denied in that project.
+    - **AC-009:** Administrators can switch a read-only user back to full access.
+    - **AC-010:** Self-service panel hides mutating controls and shows view-only indication for read-only users.
+  </Accordion>
+
+  <Accordion title="vinfra CLI">
+    - **AC-011:** CLI can assign a user to a project with read-only access.
+    - **AC-012:** CLI can assign a user to a project with full access and specified permissions.
+  </Accordion>
+
+  <Accordion title="Audit logging">
+    - **AC-013:** Login events are logged with timestamp, user ID, and project.
+    - **AC-014:** Logout and session expiry events are logged with timestamp, user ID, project, and session duration.
+  </Accordion>
+
+  <Accordion title="Migrator tab">
+    - **AC-015:** Read-only users cannot start migrations.
+    - **AC-016:** Source connection passwords are not exposed in API responses or UI.
+    - **AC-017:** Read-only users cannot modify or cancel migrations.
+  </Accordion>
+</AccordionGroup>
+
+## Related information
+
+- **Target release:** hci-storage-7.3-u1
+- **Jira:** [VSTOR-127517](https://virtuozzo.atlassian.net/browse/VSTOR-127517)
+- **Migrator feature:** [VSTOR-100722](https://virtuozzo.atlassian.net/browse/VSTOR-100722)
