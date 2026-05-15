@@ -110,9 +110,18 @@
                 "groups": [
                   {
                     "group": "Access control",
+                    "root": "vhi/access-control-menu",
                     "pages": [
                       "vhi/using-read-only-access",
                       "vhi/self-service-users"
+                    ]
+                  },
+                  {
+                    "group": "Migrated resources",
+                    "root": "vhi/migrated-resources-menu",
+                    "pages": [
+                      "vhi/getting-started-cache-configuration",
+                      "vhi/installation-making-bootable-usb-drive"
                     ]
                   }
                 ]
