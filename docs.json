@@ -109,6 +109,12 @@
                 "icon": "sparkles",
                 "groups": [
                   {
+                    "group": "Comparison",
+                    "pages": [
+                      "comparison"
+                    ]
+                  },
+                  {
                     "group": "Access control",
                     "root": "vhi/access-control-menu",
                     "pages": [

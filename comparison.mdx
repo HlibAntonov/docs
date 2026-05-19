@@ -1,0 +1,98 @@
+---
+title: "Mintlify vs Hugo comparison"
+description: "Comparison of Mintlify managed documentation platform and Hugo self-hosted setup."
+---
+
+# Mintlify managed solution vs Hugo self-hosted setup
+
+## General Overview
+
+In general both Mintlify (managed documentation platform) and Hugo (self-hosted static site generator) are very similar and represent a "documentation-as-code" approach. Both allow you to write docs in Markdown, version them in Git, and deploy them as a website.
+
+| | Hugo (current) | Mintlify |
+|---|---|---|
+| **Type** | Self-hosted static site generator | Managed documentation platform |
+| **Hosting** | Our own servers + deploy via GitHub Actions | Mintlify-hosted with automatic deploy on commit |
+| **Content format** | Markdown + Hugo frontmatter + Hugo shortcodes | MDX (Markdown + JSX components) |
+| **Git integration** | Any Git provider (currently GitHub) | GitHub/GitLab only |
+| **Rendering** | Build-time static HTML via Hugo | Server-side render |
+| **Customization depth** | Unlimited (full theme/template/JS/CSS ownership) | High, but within platform boundaries |
+| **Operational ownership** | Full — CI/CD, runners, secrets, servers | Minimal — platform manages infra |
+| **Cost model** | Engineering time + server costs | Subscription + usage-based AI credits |
+
+
+## Topic-by-Topic Comparison
+
+## Theme and Customization
+
+With Hugo we have full ownership and control over the theme and can customize any aspect of the rendering, layout, and behavior - https://github.com/virtuozzo/docs-theme.
+
+With Mintlify we can get a high degree of customization available through configuration. It offers visually polished built-in themes and components, but we are working within the constraints of their platform and rendering engine. We can further customize with custom CSS/JS, and MDX components but it'll require more effort and may not be able to achieve every custom layout or behavior we have with Hugo.
+
+- "+": Mintlify automatically provide dark and light mode for all themes, which is a nice-to-have that we don't have with our current Hugo theme. However, some images may require adjustments to look good in both modes (e.g., [try switch to dark here](https://virtuozzo.mintlify.app/vhi/getting-started-cache-configuration#supported-device-types)).
+- "-": Layouts are tied to the selected theme, and deeper structural changes would require custom MDX work or platform support. No custom header, footer customization is limited (e.g., currently we have 5 columns of links in the footer, Mintlify's built-in footer supports up to 4).
+
+## Visual Elements
+
+Both solutions share common visual elements like callout boxes, accordions, code blocks, tabs. Hugo provides a few specific components (like release notes blocks, section docs list) that Mintlify doesn't have by default. Mintlify has a broad set of built-in components covering standard docs patterns, but more custom or domain-specific visuals would require custom MDX work.
+
+## Images
+
+Since our docs are image-heavy, the handling of images is a key consideration.
+
+- "+": Mintlify provides built-in image zoom (expand on click) for all images. With Hugo, we use a custom shortcode for this functionality (only for images with small elements).
+- "-": Mintlify doesn't have built-in WebP conversion, so we would need to manage WebP versions of images ourselves if we want to maintain that optimization.
+- "-": With Hugo, images are located in the same folder as the content, which makes it easy to manage and reference them. With Mintlify, images are located in the dedicated folder, which makes it harder to manage and reference them in the content.
+
+## Navigation
+
+Navigation structure and management is a key area where the two solutions differ in approach. Hugo uses a per-page approach (defining menu items in frontmatter), which allows automatic sidebar generation. Mintlify uses a centralized configuration file (`docs.json`) to define the entire navigation structure, which can be harder to maintain considering the size of our docs. However, Mintlify provides a web editor with drag-and-drop navigation management, which can be more user-friendly for non-technical editors compared to Hugo's frontmatter approach.
+
+## Editing Conveniences
+
+Both solutions can be edited locally with any IDE and customized with extensions and snippets. Any AI tools integrated into the IDE can be used for writing assistance in both cases, but Mintlify also provides pre-configured skills to leverage the content and structure of the docs.
+
+- "+": Mintlify's web editor provides a more visual, user-friendly editing experience with built-in frontmatter management and component insertion. It also provides drag-and-drop navigation management. However, in the web editor we won't be able to leverage any of our existing AI subscriptions for writing assistance and will need to rely on Mintlify's built-in writing agent.
+
+## Editing Preview
+
+Both solutions support local preview of changes before publishing with live reload. Hugo workflows also include a separate test-site deployment that includes draft content for review before going to production. Mintlify provides preview deployments for branches.
+
+## Mintlify Workflows
+
+Mintlify provides a number of built-in workflows for codebase tracking and documentation maintenance. These workflows are billed based on token usage of the Mintlify AI and could not be tested in trial plan. Here is my evaluation based on the documentation and configuration of these workflows:
+
+Codebase tracking is limited to GitHub/GitLab repositories, while we use Bitbucket, so this integration would not be available to us. However, we do not document a lot of internal implementation details that would require tight coupling with the codebase, so the value of this integration would be limited for us.
+
+The documentation maintenance workflows (like grammar, style, broken link checks, SEO audits) are nice to have but can be done as easily with other AI tools integrated into IDE.
+
+The translation workflow is interesting but we are currently in the process of implementing a similar solution using Hugo-tailored instructions and our glossary. The Mintlify's workflow would simplify the process but would require us to adapt our existing translation process, compare quality of translations, and consider the cost implications of AI-generated translations for thousands of docs to multiple languages using the Mintlify token-based billing. Although, with Copilot subscription deprecation, we would lose access to the cheapest models for AI-assisted translation in the IDE, so the Mintlify workflow could become more attractive if it provides good quality translations at a reasonable cost.
+
+
+## Analytics
+
+Mintlify provides a built-in analytics dashboard with detailed insights into page views, search queries, AI assistant usage. However, we already use Google Analytics and Semrush (not only for docs, but also blog and website) for similar insights and SEO optimization, so the actual value of Mintlify's analytics would be limited for us.
+
+## Versioning
+
+Both offer roughly equivalent versioning support through using Git branches as different versions.
+
+## Search, SEO, and AI features
+
+Hugo provides basic SEO capabilities through frontmatter fields and custom templates, and search through a client-side Fuse.js implementation. AI visibility can be enhanced with the FAQ block made with the dedicated shortcode that structures content for better AI parsing.
+
+Mintlify offers more advanced SEO features (like generative engine optimization) and a managed search solution with AI-powered search and an AI assistant for readers. The AI assistant can answer questions from the docs content, which is a unique feature that Hugo does not have. Auto-generated MCP server from docs content but must be connected by AI agents before it can be used, which is doubtful that regular users would do (maybe useful for developers and internal use). Auto-generated `llms.txt` is a nice-to-have for making our docs more discoverable by LLMs, but the actual impact of this on traffic and visibility is uncertain.
+
+Overall, Mintlify offers more advanced features in the SEO, search, and AI areas, but the actual value of these features would depend on how much we leverage them and the cost implications of using AI features at scale. Hugo provides a solid foundation for SEO and search with more control and customization, but lacks the built-in AI capabilities that Mintlify offers.
+
+## Migration Effort
+
+Migrating from Hugo to Mintlify would require significant effort in terms of content migration, theme customization, and workflow adjustments. The content would need to be converted from Markdown with Hugo frontmatter and shortcodes to MDX format, which may require manual review/adjustments for complex layouts and components. The theme would need to be recreated within the constraints of Mintlify's platform, which may not allow for all the customizations we currently have with our Hugo theme.
+
+We have a large amount of content (thousands of docs distributed across multiple repositories - VAP, VAP admin, CMP, CMP admin, VI, VS, VC + older docs OnApp, Virtuozzo CDN, VMware), which would be a difficult to recreate under a single Mintlify workspace. We would need to either consolidate all content under a single `docs.json` navigation structure or manage multiple Mintlify workspaces, which would require some custom approach or multiple Mintlify accounts (since one workspace can only be connected to one Git repository by default).
+
+## Conclusion
+
+**AI summary based on info above:** Both Mintlify and Hugo are strong solutions for documentation, but they cater to different needs and preferences. Hugo offers full control and customization at the cost of more operational overhead, while Mintlify provides a more streamlined, managed experience with advanced features but within the constraints of their platform. The choice between them would depend on our priorities around customization, operational ownership, AI capabilities, and the resources we have available for migration and ongoing maintenance.
+
+**My thoughts:** Both solutions are fairly similar in terms of core documentation capabilities. The key differences come down to the level of control and customization (Hugo) versus the convenience and advanced features (Mintlify). Mintlify is also easier to use for non-technical users due to its managed platform, web editor, and built-in features. Some of the Mintlify features like AI assistant, generative SEO optimization, and built-in analytics are nice-to-haves but may not provide enough value to justify the migration effort and additional cost. Overall, while Mintlify is generally better and more polished, I don't see a strong enough case for switching from Hugo at this time given not significant enough difference with our current setup.
