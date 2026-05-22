@@ -1,0 +1,171 @@
+---
+title: "Mintlify vs Hugo — factual comparison"
+description: "Direct feature comparison of Mintlify and Hugo with a clear verdict."
+---
+
+# Mintlify vs Hugo — factual comparison
+
+This page compares Mintlify (managed documentation platform) and Hugo (self-hosted static site generator).
+
+## Mintlify offerings
+
+Mintlify core offerings and features that are not currently available in Hugo:
+
+| Feature | Mintlify | Benefit / Impact |
+| --- | --- | --- |
+| Hosting | Mintlify-hosted; deploy on commit | **Minimal** - requires less operational work, but we already have working setup for Hugo + we become dependent on Mintlify platform [\*] |
+| Web editor | Full-featured web editor | **Minimal-Moderate**, provides more features for non-technical editing |
+| Dark / light mode | Built-in | **Minimal** - depends on user preferences and usage of browser dark mode extensions |
+| AI search | Natural language search for users; token-billed | **Moderate-Significant**, simplifies search for users; not easy to replicate with Hugo (need to be separately investigated) |
+| Docs generation workflow | Generate from codebase updates | **Blocked** - Mintlify support only GitHub and GitLab integrations for codebase tracking, while we use Bitbucket for code (documentation repositories are separate from code repositories) [\*\*] |
+| Documentation maintenance workflows | Grammar, style, links, SEO audits; token-billed | **Minimal** - the same can be achieved with our existing AI tools |
+| Translation workflow | Built-in; token-billed at scale | **Hugo** translation pipeline is already in testing; Mintlify cost of AI-generated translations at scale is not predictable and could be a significant cost [\*\*\*] |
+| Docs MCP server | MCP for agents | **Minimal** - MCP requires user to add MCP server to their AI tool manually (mainly usable by developers) |
+| Skills for agents | Pre-configured skills | **Moderate** - Mintlify provides pre-configured skills for docs structure that can be used for AI-assisted writing and docs generation (can be analyzed and implemented for Hugo) |
+| AI discoverability | llms.txt | **Minimal** - currently not universally supported by AI tools (should be easy to add for Hugo) |
+
+- [\*] I once experienced half-hour to hour of downtime for deployed docs and administration panel - https://status.mintlify.com/. It is something we should consider.
+- [\*\*] We don't document a lot of internal implementation details that would require tight coupling with the codebase. Other options of docs generation like connection to Jira via MCP for context or providing PRDs as context can be achieved with our own AI tools.
+- [\*\*\*] We are testing translation pipeline with custom rules and glossary for Hugo, it also allows to use cheaper models or possibly VM with GPU for initial mass-translation.
+
+## Migration effort
+
+We have a large amount of content (thousands of docs distributed across multiple repositories - VAP, VAP admin, CMP, CMP admin, VI, VS, VC + older docs OnApp, Virtuozzo CDN, VMware).
+
+Enterprise plan lists migration assistance, but the depth of assistance is not specified. 
+As I understand they have a free alternative (doesn't explicitly mention pricing) - [auto-generated migration](https://www.mintlify.com/docs/migration#auto-generated-migration) from public repositories (our repositories are private) and manual migration steps on the same page.
+
+We will need to solve multi-repo support for Mintlify as per their documentation "Each Mintlify project connects to one documentation repository as its source". Enterprise plan lists "Multiple repos" as a feature. Alternative is to consolidate content into a single huge repo, which is not practical and hard to maintain.
+
+Mintlify theme will need to be configured to match our corporate branding. Custom Hugo components (e.g., release notes, section doc lists) will need to be implemented or replaced.
+
+After migration parity check will be needed to verify all docs are migrated correctly and Mintlify features are working as expected.
+
+Migration effort will require significant time and effort.
+
+## Cost
+
+For our purposes we will need an Enterprise plan for Mintlify (white-labeling, authentication, workflows, etc.) to get the full feature set. Pricing is fully custom and only available through a sales conversation. https://www.mintlify.com/pricing
+
+Based on different sources cost of Mintlify Enterprise plan starts at \$600+ per month (minimum, without overages) with other providing estimates of \$1000-2000 per month. Some sources point to unpredicted cost of usage-based AI credits overages (workflows, AI search, AI Assistant, summaries, and MCP usage all consume credits).
+
+Alternative is a Pro plan (\$250 per month for annual subscription) with limited features and estimated cost around \$3,600-\$5,700 per year.
+
+## Verdict
+
+Core documentation delivery is **mostly the same**. **Mintlify** is better for non-technical editing, the most significant difference for us is AI search. Advantages of staying on **Hugo** - already in production (no migration efforts) and cheaper/predictable cost model. Additionally, Hugo allows full customization, so we can implement most of the Mintlify features with our own tools and workflows.
+
+**Verdict:** *I don't see a strong enough case for switching from Hugo at this time given not significant enough difference with our current setup. However, we should learn from Mintlify offering portfolio and implement some of the Mintlify features with our own tools and workflows to get the best of both worlds.*
+
+Based on this comparison we can identify the following areas for improvement and future development:
+
+- **AI agent skills** - we should implement our own skills for AI-assisted writing
+- **AI discoverability** - we should implement our own `llms.txt` to make docs more discoverable by LLMs
+- **AI search** - we should investigate possibilities to implement our own AI-powered search
+- **Frontmatter schema** - we should investigate possibilities to simplify the frontmatter schema
+
+## Topic-by-Topic Comparison
+
+<AccordionGroup>
+<Accordion title="Platform fundamentals">
+
+| Feature | Hugo (current) | Mintlify | Verdict / Impact |
+| --- | --- | --- | --- |
+| Platform type | Self-hosted static site generator | Managed documentation platform | Different models; neither is “better” alone |
+| Hosting | Own servers; deploy via GitHub Actions | Mintlify-hosted; deploy on commit | **Mintlify** requires less operational work, but we already have working setup for Hugo + we become dependent on Mintlify platform |
+| Content format | Markdown + Hugo frontmatter + shortcodes | MDX (Markdown + JSX) | **Similar** — both are docs-as-code |
+| Git providers | Any (currently GitHub) | GitHub and GitLab only | **Similar** as we use GitHub for all our documentation repositories |
+| Rendering | Build-time static HTML | Server-side render | **Similar** - different approach but similar for readers |
+| Customization ceiling | Full (theme, templates, JS, CSS) | High, within platform boundaries | **Moderate-Significant**, Hugo has custom components that has no direct equivalent in Mintlify and will require additional effort to implement or replace |
+| Cost | Engineering time + server costs | Subscription + usage-based AI credits | **Moderate-Significant**, Hugo is predictable cost model, while Mintlify usage-based AI credits are not as predictable and could be a significant cost if used for heavy operations like translations |
+
+</Accordion>
+<Accordion title="Theme and customization">
+
+| Feature | Hugo | Mintlify | Verdict | Impact |
+| --- | --- | --- | --- | --- |
+| Theme ownership | Full control via [custom theme](https://github.com/virtuozzo/docs-theme) | Config + built-in themes + custom CSS/JS/MDX | **Hugo** | **Moderate**, upon migration our web developer will need to spend time to customize the theme and components to our needs |
+| Dark / light mode | Not in current theme | Built-in for all themes | **Mintlify** | **Minimal-Moderate**, depends on user preferences and usage of browser dark mode extensions |
+| Header / footer layout | Fully customizable (e.g., 5 footer link columns) | Limited; footer supports up to 4 columns | **Hugo** | **Moderate**, upon migration our web developer will need to spend time to customize the theme and components to our needs |
+| Structural layout changes | Unlimited via templates | Default themes or custom MDX | **Hugo** | **Moderate**, upon migration our web developer will need to spend time to customize the theme and components to our needs |
+
+</Accordion>
+
+<Accordion title="Visual elements and components">
+
+| Feature | Hugo | Mintlify | Verdict | Impact |
+| --- | --- | --- | --- | --- |
+| Standard patterns (callouts, accordions, code, tabs) | Supported | Supported | **Similar** | - |
+| Domain-specific blocks (release notes, section doc lists) | Built-in shortcodes | Not built-in; needs custom MDX | **Hugo** | **Moderate**, upon migration our web developer will need to spend time to customize these components or docs will need adjustments |
+| Breadth of ready-made doc components | Theme-dependent | Large built-in library | **Mintlify** | **Minimal**, larger library of components, but they are not currently used in our docs |
+
+</Accordion>
+<Accordion title="Images">
+
+| Feature | Hugo | Mintlify | Verdict | Impact |
+| --- | --- | --- | --- | --- |
+| Click-to-zoom | Custom shortcode; used where needed | Built-in for all images | **Mintlify** | **Minimal-Moderate**, not always needed and and we have Hugo alternative |
+| WebP optimization | Supported in current pipeline | No built-in WebP conversion | **Hugo** | **Moderate-Significant**, as we have image-heavy documentation, WebP conversion is a significant optimization |
+| Image location | Same folder as content | Central `images/` folder | **Hugo** | **Minimal-Moderate**, simpler management and reference for image-heavy docs |
+
+</Accordion>
+
+<Accordion title="Navigation">
+
+| Feature | Hugo | Mintlify | Verdict | Impact |
+| --- | --- | --- | --- | --- |
+| Structure definition | Per-page frontmatter | Central `docs.json` | **Similar** | Different approaches, Hugo has heavier frontmatter schema but simpler navigation management, Mintlify has web-editor oriented centralized navigation that can harder to maintain as code for large documentation. |
+| Non-technical editing | Personalized IDE extensions | Full-featured Web editor | **Mintlify** | **Moderate-Significant**, depends on user preferences, but Mintlify provides more features for non-technical editing. |
+| Multi-repo support | Separate repositories for each product | "Each Mintlify project connects to one documentation repository as its source" | **Hugo** | **Moderate-Significant**, Use multiple separate Mintlify projects (one per repo) or consolidate content into a single docs repo. |
+
+</Accordion>
+
+<Accordion title="Authoring and preview">
+
+| Feature | Hugo | Mintlify | Verdict | Impact |
+| --- | --- | --- | --- | --- |
+| Local IDE editing | Yes | Yes | **Similar** | - |
+| IDE AI assistance | Any integrated tool | Same locally; web editor uses Mintlify agent only | **Mintlify** | **Minimal**, web editor AI-assistant |
+| Mintlify agent skills | N/A | Pre-configured skills | **Mintlify** | **Minimal**, Mintlify provides pre-configured skills for docs structure that can be used for AI-assisted writing (can be analyzed and implemented for Hugo) |
+| Local preview + live reload | Yes | Yes | **Similar** | - |
+| Pre-production review | Test-site to build sharable previews | Branch preview deployments | **Hugo** | **Minimal**, Hugo can utilize drafts feature for smaller changes |
+
+</Accordion>
+
+<Accordion title="Mintlify-only workflows">
+
+| Feature | Hugo | Mintlify | Verdict / Impact |
+| --- | --- | --- | --- |
+| Codebase tracking | N/A | GitHub/GitLab repos only | **Blocked** — Virtuozzo uses Bitbucket - "Bitbucket isn't natively supported as a Git integration in Mintlify — only GitHub and GitLab are." |
+| Grammar, style, links, SEO audits | Achievable via CI or IDE tools | Built-in; AI token billing | **Minimal** the same can be achieved with other AI tools integrated into IDE without additional cost |
+| Translation workflow | In progress (tailored instructions + glossary) | Built-in; token-billed at scale | Hugo translation pipeline is already in testing; Mintlify cost of AI-generated translations at scale is not predictable and could be a significant cost |
+
+</Accordion>
+
+<Accordion title="Analytics">
+
+| Feature | Hugo | Mintlify | Verdict / Impact |
+| --- | --- | --- | --- |
+| Analytics | Google Analytics + Semrush (docs, blog, site) | Built-in analytics (page views, search, AI assistant usage) | **Mintlify** has some useful data (especially search queries); however it is not a replacement for a dedicated analytics tool solution |
+
+</Accordion>
+
+<Accordion title="Versioning">
+
+| Feature | Hugo | Mintlify | Verdict / Impact |
+| --- | --- | --- | --- |
+| Doc versions | Git branches | Git branches | **Similar** |
+
+</Accordion>
+
+<Accordion title="Search, SEO, and AI (reader-facing)">
+
+| Feature | Hugo | Mintlify | Verdict | Impact |
+| --- | --- | --- | --- | --- |
+| SEO metadata | Frontmatter + templates | Built-in + generative engine optimization | **Mintlify** | **Moderate**, Mintlify provides more advanced SEO features like generative engine optimization |
+| Search | Client-side Fuse.js | Managed search + AI-powered search | **Mintlify** | **Moderate**, Mintlify provides more AI-powered search for readers, allowing using natural language to search for docs |
+| MCP for agents | no | yes | **Mintlify** | **Minimal**, Mintlify provides MCP but it requires user to add MCP server to their AI tool manually (mainly usable by developers) |
+| AI discoverability | FAQ shortcode for structure | llms.txt | **Mintlify** | **Minimal**, Mintlify generates llms.txt to make docs more discoverable by LLMs (can be implemented for Hugo) |
+
+</Accordion>
+</AccordionGroup>
